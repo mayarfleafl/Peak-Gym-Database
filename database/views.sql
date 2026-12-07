@@ -4,12 +4,11 @@ GO
 /*
 =========================================================
    VIEWS
-   CREATE OR ALTER بيخلي الملف يتشغل أكتر من مرة من غير error.
 =========================================================
 */
 
 -- ---------------------------------------------------------
--- 1. كل الاشتراكات بتفاصيل العضو والخطة وحالة الدفع
+-- 1. All subscriptions with member, plan, and payment status details
 -- ---------------------------------------------------------
 CREATE OR ALTER VIEW vw_MemberSubscriptions
 AS
@@ -37,8 +36,8 @@ LEFT JOIN Payments AS P
 GO
 
 -- ---------------------------------------------------------
--- 2. الحصص المجدولة والمقاعد المتاحة
--- (الحجز بيتحسب بحالة 'Booked' زي ما الـ trigger بيعمل)
+-- 2. Scheduled classes and available seats
+-- (Bookings are counted with 'Booked' status, matching the trigger logic)
 -- ---------------------------------------------------------
 CREATE OR ALTER VIEW vw_ClassAvailability
 AS
@@ -70,7 +69,7 @@ WHERE C.status_class = 'Scheduled';
 GO
 
 -- ---------------------------------------------------------
--- 3. بيانات المدربين من غير المرتب (آمنة للـ GUI)
+-- 3. Trainer public details excluding salary
 -- ---------------------------------------------------------
 CREATE OR ALTER VIEW vw_TrainerPublicInfo
 AS
