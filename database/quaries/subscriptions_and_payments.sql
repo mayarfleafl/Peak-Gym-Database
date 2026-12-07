@@ -7,7 +7,7 @@ GO
 =========================================================
 */
 
--- 7. Display Total Revenue for Each Branch
+-- Display Total Revenue for Each Branch
 SELECT
     B.branch_id,
     B.branch_name,
@@ -24,7 +24,7 @@ GROUP BY
     B.branch_id,
     B.branch_name;
 
--- 8. Display Pending Payments with Member Details
+--  Display Pending Payments with Member Details
 SELECT
     P.payment_id,
     M.first_name,
@@ -39,7 +39,7 @@ JOIN Members AS M
     ON S.member_id = M.member_id
 WHERE P.payment_status = 'Pending';
 
--- 9. Display Subscription Plans Ordered by Popularity
+--  Display Subscription Plans Ordered by Popularity
 SELECT
     PL.plan_id,
     PL.plan_name,
@@ -52,7 +52,7 @@ GROUP BY
     PL.plan_name
 ORDER BY subscription_count DESC;
 
--- 10. Display Subscriptions Without Payments
+--  Display Subscriptions Without Payments
 SELECT
     S.subscription_id,
     M.first_name,
