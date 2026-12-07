@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}{% endblock %} | Peak Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+  </head>
+  <body>
+    <input
+      class="nav-toggle"
+      type="checkbox"
+      id="nav-toggle"
+      aria-label="Toggle sidebar"
+    />
+
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Peak Gym home">
+        <span class="brand-mark"
+          ><img
+            src="{{ url_for('static', filename='images/Logo.png') }}"
+            alt="Peak Gym logo"
+        /></span>
+        <span class="brand-name">PEAK<span>GYM</span></span>
+      </a>
+
+      {% set nav = [ ('dashboard', 'fa-chart-pie', 'Dashboard', ['dashboard']),
+      ('members', 'fa-users', 'Members', ['members']), ('trainers',
+      'fa-dumbbell', 'Trainers', ['trainers']), ('plans', 'fa-clipboard-list',
+      'Plans &amp; Subscriptions', ['plans', 'plan_subscriptions']),
+      ('payments', 'fa-credit-card', 'Payments', ['payments']), ('classes',
+      'fa-calendar-days', 'Classes', ['classes', 'class_schedule']),
+      ('attendance', 'fa-clipboard-check', 'Attendance', ['attendance']),
+      ('equipment', 'fa-screwdriver-wrench', 'Equipment', ['equipment',
+      'equipment_branch']), ('branches', 'fa-location-dot', 'Branches',
+      ['branches']) ] %}
+      <nav class="side-nav" aria-label="Dashboard navigation">
+        {% for endpoint, icon, label, group in nav %}
+        <a
+          href="{{ url_for(endpoint) }}"
+          class="{{ 'active' if request.endpoint in group }}"
+          ><i class="fa-solid {{ icon }}"></i> {{ label|safe }}</a
+        >
+        {% endfor %}
+      </nav>
+
+      <p class="side-foot">Stronger every day.<br />Higher every goal.</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>{% block heading %}{% endblock %}</h1>
+          <p>{% block subheading %}{% endblock %}</p>
+        </div>
+        <div class="topbar-tools">
+          {% block topbar_tools %}{% endblock %}
+          <div class="admin-chip">
+            <span><i class="fa-solid fa-user"></i></span> Admin
+          </div>
+          <label class="menu-toggle" for="nav-toggle" aria-label="Open menu"
+            ><i class="fa-solid fa-bars"></i
+          ></label>
+        </div>
+      </header>
+
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{% macro search(q, placeholder) %}
+<label class="search-box">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="text" name="q" value="{{ q }}" placeholder="{{ placeholder }}" />
+</label>
+{% endmacro %} {% macro select(name, label, options, selected) %}
+<select
+  class="filter-select"
+  name="{{ name }}"
+  aria-label="{{ label }}"
+  onchange="this.form.submit()"
+>
+  <option value="">{{ label }}</option>
+  {% for value, text in options %}
+  <option
+    value="{{ value }}"
+    {%
+    if
+    selected|string=""
+    ="value|string"
+    %}selected{%
+    endif
+    %}
+  >
+    {{ text }}
+  </option>
+  {% endfor %}
+</select>
+{% endmacro %} {% macro pager(pg) %} {% set args = dict(request.view_args or {},
+**request.args.to_dict()) %}
+<div class="pagination">
+  {% if pg.page > 1 %}
+  <a
+    href="{{ url_for(request.endpoint, **dict(args, page=pg.page - 1)) }}"
+    aria-label="Previous"
+    ><i class="fa-solid fa-chevron-left"></i
+  ></a>
+  {% endif %} {% for p in range([pg.page - 2, 1]|max, [pg.page + 2,
+  pg.pages]|min + 1) %}
+  <a
+    href="{{ url_for(request.endpoint, **dict(args, page=p)) }}"
+    class="{{ 'active' if p == pg.page }}"
+    >{{ p }}</a
+  >
+  {% endfor %} {% if pg.page < pg.pages %}
+  <a
+    href="{{ url_for(request.endpoint, **dict(args, page=pg.page + 1)) }}"
+    aria-label="Next"
+    ><i class="fa-solid fa-chevron-right"></i
+  ></a>
+  {% endif %}
+</div>
+{% endmacro %}

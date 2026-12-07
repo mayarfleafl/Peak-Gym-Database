@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peak Gym | Train Beyond Limits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <main>
+      <!-- HERO / INTRO -->
+      <section class="hero" id="home">
+        <img
+          class="hero-image"
+          src="../static/images/strong-man-training-gym.jpg"
+          alt="Peak Gym interior"
+        />
+        <div class="hero-shade"></div>
+
+        <header class="site-header">
+          <a class="brand" href="#home" aria-label="Peak Gym home">
+
+            <span class="brand-mark"
+              ><img
+                src="{{ url_for('static', filename='images/Logo.png') }}"
+                alt="Peak Gym logo"
+            /></span>
+            <span class="brand-name">PEAK<span>GYM</span></span>
+          </a>
+
+          <input
+            class="nav-toggle"
+            type="checkbox"
+            id="nav-toggle"
+            aria-label="Toggle navigation"
+          />
+          <nav class="main-nav" aria-label="Main navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#facilities">Facilities</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <a class="header-link" href="#about">Discover us <span>↗</span></a>
+          <label
+            class="menu-toggle"
+            for="nav-toggle"
+            aria-label="Toggle navigation"
+            >☰</label
+          >
+        </header>
+
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> YOUR SPACE. YOUR STRENGTH.</p>
+          <h1>Reach your<br /><em>peak.</em> Become<br />your strongest.</h1>
+          <p class="hero-copy">
+            Build strength, find your focus, and become a better version of
+            yourself. Your next level starts here.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-lime" href="{{ url_for('dashboard') }}"
+              >Enter Dashboard <span class="btn-arrow">↗</span></a
+            >
+            <a class="btn btn-ghost" href="#about">Explore Peak Gym</a>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-note">
+            <span class="note-icon">✳</span>
+            <div>
+              <strong>Train with purpose.</strong
+              ><small>Make every session count.</small>
+            </div>
+          </div>
+          <div class="hero-scroll">SCROLL TO EXPLORE <span>↓</span></div>
+          <div class="hero-number"><strong>01</strong><span> / 03</span></div>
+        </div>
+      </section>
+
+      <!-- INTRODUCTION / ABOUT -->
+      <section class="about section-wrap" id="about">
+        <div class="about-copy">
+          <span class="section-tag">WELCOME TO PEAK GYM</span>
+          <h2>More than a gym.<br /><span>A place to grow.</span></h2>
+          <p>
+            Peak Gym is where commitment meets progress. Whether you're starting
+            your fitness journey or pushing past your limits, we're here to help
+            you move forward.
+          </p>
+          <a class="text-link" href="#facilities"
+            >Get to know us <span>↗</span></a
+          >
+        </div>
+
+        <div class="about-visuals">
+          <article class="photo-card photo-card-large">
+
+            <img
+              src="{{ url_for('static', filename='images/outdoor.jpg') }}"
+              alt="Strength training area"
+            />
+            <span class="photo-label">STRENGTH ZONE</span>
+            <span class="photo-caption"
+              >Build your strength<br />one rep at a time.</span
+            >
+          </article>
+          <article class="photo-card photo-card-small">
+            <img
+              src="{{ url_for('static', filename='images/cardio-zone.jpg') }}"
+              alt="Cardio training area"
+            />
+            <span class="photo-label">CARDIO ZONE</span>
+            <span class="photo-caption">Find your pace.<br />Keep moving.</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="features section-wrap" id="facilities">
+        <div class="features-heading">
+          <span class="section-tag">WHY PEAK GYM</span>
+          <h2>Everything you need<br />to <span>level up.</span></h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-highlight">
+            <span class="feature-symbol">✳</span>
+            <h3>Expert Guidance</h3>
+            <p>Support and motivation to help you reach your goals.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-symbol">＋</span>
+            <h3>Modern Equipment</h3>
+            <p>Train with equipment designed for every level.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-symbol">↗</span>
+            <h3>Group Classes</h3>
+            <p>Bring energy to your routine and train together.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-symbol">◎</span>
+            <h3>Your Progress</h3>
+            <p>Stay consistent, track your journey, and keep improving.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="site-footer" id="contact">
+        <a class="footer-brand" href="#home">PEAK<span>GYM</span></a>
+        <p>Stronger every day. Higher every goal.</p>
+        <a class="footer-top" href="#home">BACK TO TOP ↑</a>
+      </footer>
+    </main>
+  </body>
+</html>

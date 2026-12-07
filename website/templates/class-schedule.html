@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import search, select, pager with context %}
+{% block title %}{{ class_type }} Classes{% endblock %}
+{% block heading %}{{ class_type }} Classes{% endblock %}
+{% block subheading %}Schedule for this class type{% endblock %}
+
+{% block content %}
+    <a class="back-link" href="{{ url_for('classes') }}"><i class="fa-solid fa-arrow-left"></i> All class types</a>
+
+    <section class="stats stats-3">
+      <article class="stat-card"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><strong>{{ counts.get('Scheduled', 0) }}</strong><span>Scheduled</span></article>
+      <article class="stat-card"><div class="stat-icon"><i class="fa-solid fa-flag-checkered"></i></div><strong>{{ counts.get('Completed', 0) }}</strong><span>Completed</span></article>
+      <article class="stat-card"><div class="stat-icon"><i class="fa-solid fa-ban"></i></div><strong>{{ counts.get('Cancelled', 0) }}</strong><span>Cancelled</span></article>
+    </section>
+
+    <section class="panel">
+      <form class="toolbar" action="{{ url_for('class_schedule', class_type=class_type) }}" method="get">
+        {{ search(q, "Search by class or trainer name") }}
+        {{ select("branch", "All Branches", branches, branch) }}
+        {{ select("status", "All Status", [('Scheduled','Scheduled'), ('Completed','Completed'), ('Cancelled','Cancelled')], status) }}
+        <button class="btn-dark" type="submit">Search</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Class Name</th><th>Trainer</th><th>Branch</th><th>Date</th><th>Time</th><th>Booked</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for r in rows %}
+            <tr>
+              <td class="name">{{ r.class_name }}</td>
+              <td>{{ r.trainer }}</td>
+              <td>{{ r.branch_name }}</td>
+              <td>{{ r.class_date }}</td>
+              <td>{{ r.start_time.strftime('%H:%M') }} - {{ r.end_time.strftime('%H:%M') }}</td>
+              <td>{{ r.booked }} / {{ r.capacity }}</td>
+              <td><span class="badge badge-{{ r.status_class | lower }}">{{ r.status_class }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="muted">No classes found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span>Showing {{ pg.first }}-{{ pg.last }} of {{ pg.total }} classes</span>{{ pager(pg) }}</div>
+    </section>
+{% endblock %}
