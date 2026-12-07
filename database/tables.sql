@@ -1,6 +1,15 @@
-USE uni
+USE uni;
 GO
 
+/*
+=========================================================
+   TABLES
+=========================================================
+*/
+
+-- ---------------------------------------------------------
+-- 1. Gym branches and their operational status
+-- ---------------------------------------------------------
 CREATE TABLE Branches(
     branch_id INT IDENTITY(1,1) PRIMARY KEY,
     branch_name VARCHAR(100) NOT NULL,
@@ -8,8 +17,11 @@ CREATE TABLE Branches(
     phone VARCHAR(20) UNIQUE,
     opening_date DATE NOT NULL CHECK (opening_date <= CAST(GETDATE() AS DATE)),
     status VARCHAR(20) NOT NULL DEFAULT 'Active' CHECK (status IN ('Active', 'Closed'))
-)
+);
 
+-- ---------------------------------------------------------
+-- 2. Trainers assigned to branches with salary and status
+-- ---------------------------------------------------------
 CREATE TABLE Trainers (
     trainer_id INT IDENTITY(1,1) PRIMARY KEY,
     branch_id INT NOT NULL,
@@ -31,6 +43,9 @@ CREATE TABLE Trainers (
 );
 GO
 
+-- ---------------------------------------------------------
+-- 3. Gym members registered under a specific branch
+-- ---------------------------------------------------------
 CREATE TABLE Members (
     member_id INT IDENTITY(1,1) PRIMARY KEY,
     branch_id INT NOT NULL,
@@ -52,6 +67,9 @@ CREATE TABLE Members (
 );
 GO
 
+-- ---------------------------------------------------------
+-- 4. Membership plans with duration and base pricing
+-- ---------------------------------------------------------
 CREATE TABLE Plans (
     plan_id INT IDENTITY(1,1) PRIMARY KEY,
     plan_name VARCHAR(50) NOT NULL UNIQUE,
@@ -61,6 +79,9 @@ CREATE TABLE Plans (
     is_active BIT NOT NULL DEFAULT 1
 );
 
+-- ---------------------------------------------------------
+-- 5. Member subscriptions linked to plans and validity dates
+-- ---------------------------------------------------------
 CREATE TABLE Subscriptions (
     subscription_id INT IDENTITY(1,1) PRIMARY KEY,
     member_id INT NOT NULL,
@@ -82,6 +103,9 @@ CREATE TABLE Subscriptions (
         CHECK (end_date >= starting_date)
 );
 
+-- ---------------------------------------------------------
+-- 6. Payment records for each subscription
+-- ---------------------------------------------------------
 CREATE TABLE Payments (
     payment_id INT IDENTITY(1,1) PRIMARY KEY,
     subscription_id INT NOT NULL UNIQUE,
@@ -96,6 +120,9 @@ CREATE TABLE Payments (
         REFERENCES Subscriptions(subscription_id)
 );
 
+-- ---------------------------------------------------------
+-- 7. Member check-in and check-out logs per branch
+-- ---------------------------------------------------------
 CREATE TABLE Attendance (
     attendance_id INT IDENTITY(1,1) PRIMARY KEY ,
     member_id INT NOT NULL ,
@@ -103,7 +130,7 @@ CREATE TABLE Attendance (
     check_in DATETIME NOT NULL DEFAULT GETDATE(),
     check_out DATETIME NULL,
 
-    CONSTRAINT	fk_Attendance_Members
+    CONSTRAINT fk_Attendance_Members
         FOREIGN KEY (member_id, branch_id)
         REFERENCES Members(member_id, branch_id),
 
@@ -111,16 +138,19 @@ CREATE TABLE Attendance (
         CHECK (check_out IS NULL OR check_out > check_in)
 );
 
+-- ---------------------------------------------------------
+-- 8. Scheduled classes with trainer, time slot, and capacity
+-- ---------------------------------------------------------
 CREATE TABLE Classes(
     class_id INT IDENTITY(1,1) PRIMARY KEY,
     branch_id INT NOT NULL ,
     trainer_id INT NOT NULL,
-    class_name	VARCHAR(100)	NOT NULL,
-    class_date	DATE	NOT NULL,
-    start_time	TIME	NOT NULL,
-    end_time	TIME	NOT NULL,
-    capacity	INT	NOT NULL CHECK (capacity>0),
-    status_class	VARCHAR(20)	NOT NULL DEFAULT 'Scheduled' CHECK (status_class IN ('Scheduled', 'Completed', 'Cancelled')),
+    class_name VARCHAR(100) NOT NULL,
+    class_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    capacity INT NOT NULL CHECK (capacity>0),
+    status_class VARCHAR(20) NOT NULL DEFAULT 'Scheduled' CHECK (status_class IN ('Scheduled', 'Completed', 'Cancelled')),
 
     CONSTRAINT fk_Classes_Trainers
         FOREIGN KEY (trainer_id, branch_id)
@@ -130,12 +160,15 @@ CREATE TABLE Classes(
         CHECK (end_time > start_time)
 );
 
+-- ---------------------------------------------------------
+-- 9. Class bookings and attendance status per member
+-- ---------------------------------------------------------
 CREATE TABLE Class_Bookings(
     booking_id INT IDENTITY(1,1) PRIMARY KEY, 
     member_id INT NOT NULL,
     class_id INT NOT NULL ,
     booking_date DATETIME NOT NULL DEFAULT GETDATE(),
-    booking_status	VARCHAR(20)	NOT NULL DEFAULT 'Booked'  CHECK (booking_status IN ('Booked', 'Attended', 'Cancelled')),
+    booking_status VARCHAR(20) NOT NULL DEFAULT 'Booked' CHECK (booking_status IN ('Booked', 'Attended', 'Cancelled')),
 
     CONSTRAINT fk_member_classBooking 
         FOREIGN KEY (member_id) 
@@ -144,13 +177,16 @@ CREATE TABLE Class_Bookings(
     CONSTRAINT fk_classes_classBooking
         FOREIGN KEY (class_id) 
         REFERENCES Classes(class_id)
-
 );
 
+-- Prevents duplicate active bookings for the same member and class while allowing rebooking after cancellation
 CREATE UNIQUE INDEX uq_member_class_active
 ON Class_Bookings (member_id, class_id)
 WHERE booking_status <> 'Cancelled';
 
+-- ---------------------------------------------------------
+-- 10. Master catalog of gym equipment items
+-- ---------------------------------------------------------
 CREATE TABLE Equipments(
     equipment_id INT IDENTITY(1,1) PRIMARY KEY,
     equipment_name VARCHAR(100) NOT NULL,
@@ -159,6 +195,9 @@ CREATE TABLE Equipments(
     description VARCHAR(255)
 );
 
+-- ---------------------------------------------------------
+-- 11. Equipment quantities and condition per branch
+-- ---------------------------------------------------------
 CREATE TABLE Branch_Equipment(
     branch_equipment_id INT IDENTITY(1,1) PRIMARY KEY,
     branch_id INT NOT NULL,
@@ -177,4 +216,4 @@ CREATE TABLE Branch_Equipment(
     CONSTRAINT fk_Branch_Equipment_Equipments
         FOREIGN KEY (equipment_id)
         REFERENCES Equipments(equipment_id)
-)
+);
