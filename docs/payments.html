@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- كل صفحة بتملا block title بعنوانها -->
+  <title>Payments | Peak Gym</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="static/css/dashboard.css" />
+</head>
+<body>
+
+  <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle sidebar" />
+
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Peak Gym home">
+      <span class="brand-mark"><img src="static/images/Logo.png" alt="Peak Gym logo" /></span>
+      <span class="brand-name">PEAK<span>GYM</span></span>
+    </a>
+
+    <!-- القايمة مكتوبة مرة واحدة. لو عايزة تضيفي صفحة: سطر جديد هنا بس.
+         الشكل: (اسم الراوت، الأيقونة، النص، الراوتات اللي تخلي الرابط active) -->
+    
+    <nav class="side-nav" aria-label="Dashboard navigation">
+      
+      <a href="dashboard.html" class=""><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+      
+      <a href="members.html" class=""><i class="fa-solid fa-users"></i> Members</a>
+      
+      <a href="trainers.html" class=""><i class="fa-solid fa-dumbbell"></i> Trainers</a>
+      
+      <a href="plans.html" class=""><i class="fa-solid fa-clipboard-list"></i> Plans &amp; Subscriptions</a>
+      
+      <a href="payments.html" class="active"><i class="fa-solid fa-credit-card"></i> Payments</a>
+      
+      <a href="classes.html" class=""><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      
+      <a href="attendance.html" class=""><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      
+      <a href="equipment.html" class=""><i class="fa-solid fa-screwdriver-wrench"></i> Equipment</a>
+      
+      <a href="branches.html" class=""><i class="fa-solid fa-location-dot"></i> Branches</a>
+      
+    </nav>
+
+    <p class="side-foot">Stronger every day.<br>Higher every goal.</p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Payments</h1>
+        <p>Every payment linked to a subscription</p>
+      </div>
+      <div class="topbar-tools">
+        
+        <div class="admin-chip"><span><i class="fa-solid fa-user"></i></span> Admin</div>
+        <label class="menu-toggle" for="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></label>
+      </div>
+    </header>
+
+    
+    <section class="panel">
+      <form class="toolbar" action="#" method="get">
+        
+<label class="search-box">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="text" name="q" value="" placeholder="Search by member or payment ID" />
+</label>
+
+        
+<select class="filter-select" name="method" aria-label="All Methods" onchange="this.form.submit()">
+  <option value="">All Methods</option>
+  
+  <option value="Cash" >Cash</option>
+  
+  <option value="Card" >Card</option>
+  
+  <option value="Transfer" >Transfer</option>
+  
+</select>
+
+        
+<select class="filter-select" name="status" aria-label="All Status" onchange="this.form.submit()">
+  <option value="">All Status</option>
+  
+  <option value="Paid" >Paid</option>
+  
+  <option value="Pending" >Pending</option>
+  
+  <option value="Refunded" >Refunded</option>
+  
+</select>
+
+        <button class="btn-dark" type="submit">Search</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Payment ID</th><th>Member</th><th>Amount</th><th>Payment Date</th><th>Method</th><th>Status</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td class="muted">#025</td>
+              <td class="name">Hassan Mahmoud</td>
+              <td>1,350 EGP</td>
+              <td>2026-11-30 11:50</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#072</td>
+              <td class="name">Yasmin Farouk</td>
+              <td>400 EGP</td>
+              <td>2026-11-29 18:43</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#033</td>
+              <td class="name">Sherif Mahmoud</td>
+              <td>450 EGP</td>
+              <td>2026-11-29 16:16</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#040</td>
+              <td class="name">Salma Younis</td>
+              <td>500 EGP</td>
+              <td>2026-11-29 10:42</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#076</td>
+              <td class="name">Mohamed Mansour</td>
+              <td>500 EGP</td>
+              <td>2026-11-24 19:49</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#057</td>
+              <td class="name">Hassan Soliman</td>
+              <td>2,500 EGP</td>
+              <td>2026-11-24 16:28</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#034</td>
+              <td class="name">Sherif Kamel</td>
+              <td>1,350 EGP</td>
+              <td>2026-11-21 19:25</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#009</td>
+              <td class="name">Khaled Mahmoud</td>
+              <td>2,500 EGP</td>
+              <td>2026-11-21 13:32</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#074</td>
+              <td class="name">Esraa Mansour</td>
+              <td>400 EGP</td>
+              <td>2026-11-19 15:09</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#007</td>
+              <td class="name">Khaled Mahmoud</td>
+              <td>450 EGP</td>
+              <td>2026-11-18 17:21</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#012</td>
+              <td class="name">Youssef Lotfy</td>
+              <td>4,800 EGP</td>
+              <td>2026-11-18 13:49</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#044</td>
+              <td class="name">Hossam Samir</td>
+              <td>3,840 EGP</td>
+              <td>2026-11-17 19:35</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#052</td>
+              <td class="name">Reem Mansour</td>
+              <td>400 EGP</td>
+              <td>2026-11-16 14:58</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#059</td>
+              <td class="name">Ramy Adel</td>
+              <td>500 EGP</td>
+              <td>2026-11-14 20:48</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#036</td>
+              <td class="name">Rana Zaki</td>
+              <td>1,350 EGP</td>
+              <td>2026-11-14 20:43</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#048</td>
+              <td class="name">Ahmed Said</td>
+              <td>1,215 EGP</td>
+              <td>2026-11-14 14:10</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#086</td>
+              <td class="name">Ziad Ibrahim</td>
+              <td>1,080 EGP</td>
+              <td>2026-11-13 12:53</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#004</td>
+              <td class="name">Adel Nabil</td>
+              <td>2,500 EGP</td>
+              <td>2026-11-13 11:17</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#042</td>
+              <td class="name">Nourhan Abdelrahman</td>
+              <td>4,800 EGP</td>
+              <td>2026-11-12 19:56</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#024</td>
+              <td class="name">Ali Elsayed</td>
+              <td>2,500 EGP</td>
+              <td>2026-11-09 13:42</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#047</td>
+              <td class="name">Ali Mahmoud</td>
+              <td>500 EGP</td>
+              <td>2026-11-09 13:18</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#014</td>
+              <td class="name">Habiba Saleh</td>
+              <td>450 EGP</td>
+              <td>2026-11-08 14:19</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#018</td>
+              <td class="name">Hagar Samir</td>
+              <td>500 EGP</td>
+              <td>2026-11-06 19:23</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#010</td>
+              <td class="name">Rana Khaled</td>
+              <td>1,350 EGP</td>
+              <td>2026-11-06 13:32</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#053</td>
+              <td class="name">Heba Attia</td>
+              <td>450 EGP</td>
+              <td>2026-11-05 20:05</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#050</td>
+              <td class="name">Esraa Eissa</td>
+              <td>4,800 EGP</td>
+              <td>2026-11-03 19:04</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#019</td>
+              <td class="name">Mona Hamdy</td>
+              <td>4,800 EGP</td>
+              <td>2026-11-03 16:15</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#035</td>
+              <td class="name">Ramy Hamdy</td>
+              <td>500 EGP</td>
+              <td>2026-11-01 20:08</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#006</td>
+              <td class="name">Hossam Elsayed</td>
+              <td>2,250 EGP</td>
+              <td>2026-10-28 19:55</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-refunded">Refunded</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#077</td>
+              <td class="name">Menna Said</td>
+              <td>1,350 EGP</td>
+              <td>2026-10-26 13:45</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#028</td>
+              <td class="name">Hagar Ibrahim</td>
+              <td>1,080 EGP</td>
+              <td>2026-10-25 15:53</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#067</td>
+              <td class="name">Mostafa Mahmoud</td>
+              <td>1,080 EGP</td>
+              <td>2026-10-17 18:02</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#064</td>
+              <td class="name">Omar Elsayed</td>
+              <td>4,800 EGP</td>
+              <td>2026-10-17 12:50</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#023</td>
+              <td class="name">Nour Soliman</td>
+              <td>1,350 EGP</td>
+              <td>2026-10-15 15:31</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#020</td>
+              <td class="name">Rana Hassan</td>
+              <td>2,250 EGP</td>
+              <td>2026-10-15 09:05</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#082</td>
+              <td class="name">Dina Hamdy</td>
+              <td>2,250 EGP</td>
+              <td>2026-10-12 11:08</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#003</td>
+              <td class="name">Youssef Mostafa</td>
+              <td>1,350 EGP</td>
+              <td>2026-10-10 18:06</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#068</td>
+              <td class="name">Mohamed Helmy</td>
+              <td>2,250 EGP</td>
+              <td>2026-10-08 12:21</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#079</td>
+              <td class="name">Reem Abdallah</td>
+              <td>4,800 EGP</td>
+              <td>2026-10-07 11:26</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#083</td>
+              <td class="name">Yasmin Hassan</td>
+              <td>1,350 EGP</td>
+              <td>2026-10-04 12:14</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#016</td>
+              <td class="name">Rawan Zaki</td>
+              <td>1,350 EGP</td>
+              <td>2026-09-29 12:29</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#017</td>
+              <td class="name">Hagar Kamel</td>
+              <td>4,800 EGP</td>
+              <td>2026-09-27 12:29</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#001</td>
+              <td class="name">Sara Mahmoud</td>
+              <td>3,840 EGP</td>
+              <td>2026-09-24 17:10</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#058</td>
+              <td class="name">Mahmoud Hassan</td>
+              <td>1,350 EGP</td>
+              <td>2026-09-21 09:39</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#085</td>
+              <td class="name">Mai Ashraf</td>
+              <td>1,215 EGP</td>
+              <td>2026-09-17 10:34</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#041</td>
+              <td class="name">Ahmed Samir</td>
+              <td>1,350 EGP</td>
+              <td>2026-09-16 16:54</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#029</td>
+              <td class="name">Sherif Hegazy</td>
+              <td>1,215 EGP</td>
+              <td>2026-09-15 17:48</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#055</td>
+              <td class="name">Ayman Fouad</td>
+              <td>1,350 EGP</td>
+              <td>2026-09-15 16:57</td>
+              <td>Cash</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#081</td>
+              <td class="name">Jana Abdallah</td>
+              <td>2,500 EGP</td>
+              <td>2026-09-09 19:34</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#027</td>
+              <td class="name">Salma Said</td>
+              <td>2,500 EGP</td>
+              <td>2026-09-09 14:39</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#054</td>
+              <td class="name">Habiba Lotfy</td>
+              <td>1,080 EGP</td>
+              <td>2026-09-06 20:56</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#045</td>
+              <td class="name">Mona Mahmoud</td>
+              <td>2,500 EGP</td>
+              <td>2026-09-05 18:38</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#043</td>
+              <td class="name">Hossam Ashraf</td>
+              <td>3,840 EGP</td>
+              <td>2026-09-05 17:35</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#011</td>
+              <td class="name">Salma Soliman</td>
+              <td>1,350 EGP</td>
+              <td>2026-09-05 10:49</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#032</td>
+              <td class="name">Mahmoud Said</td>
+              <td>2,500 EGP</td>
+              <td>2026-09-05 10:48</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#060</td>
+              <td class="name">Tarek Hegazy</td>
+              <td>1,350 EGP</td>
+              <td>2026-09-04 12:18</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#062</td>
+              <td class="name">Menna Shawky</td>
+              <td>4,800 EGP</td>
+              <td>2026-09-02 14:23</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#031</td>
+              <td class="name">Reem Eissa</td>
+              <td>1,215 EGP</td>
+              <td>2026-09-02 11:26</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#063</td>
+              <td class="name">Mazen Elsayed</td>
+              <td>2,500 EGP</td>
+              <td>2026-08-27 13:44</td>
+              <td>Card</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#070</td>
+              <td class="name">Ibrahim Hamdy</td>
+              <td>2,500 EGP</td>
+              <td>2026-08-20 10:25</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#026</td>
+              <td class="name">Reem Abdelrahman</td>
+              <td>2,250 EGP</td>
+              <td>2026-08-19 11:37</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#084</td>
+              <td class="name">Dina Ashraf</td>
+              <td>2,000 EGP</td>
+              <td>2026-08-16 17:09</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#061</td>
+              <td class="name">Fady Fouad</td>
+              <td>2,500 EGP</td>
+              <td>2026-08-11 19:18</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#056</td>
+              <td class="name">Nourhan Helmy</td>
+              <td>4,800 EGP</td>
+              <td>2026-08-04 17:09</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#021</td>
+              <td class="name">Amr Shawky</td>
+              <td>2,250 EGP</td>
+              <td>2026-08-01 18:48</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#005</td>
+              <td class="name">Samir Fouad</td>
+              <td>2,500 EGP</td>
+              <td>2026-07-24 14:37</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#087</td>
+              <td class="name">Mostafa Ashraf</td>
+              <td>4,320 EGP</td>
+              <td>2026-07-17 20:55</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#038</td>
+              <td class="name">Salma Lotfy</td>
+              <td>2,500 EGP</td>
+              <td>2026-07-16 10:06</td>
+              <td>Cash</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#066</td>
+              <td class="name">Tarek Hegazy</td>
+              <td>4,320 EGP</td>
+              <td>2026-07-12 09:53</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#073</td>
+              <td class="name">Ali Abdelrahman</td>
+              <td>2,500 EGP</td>
+              <td>2026-07-11 17:53</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#051</td>
+              <td class="name">Reem Attia</td>
+              <td>4,800 EGP</td>
+              <td>2026-07-09 10:39</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#039</td>
+              <td class="name">Amr Ashraf</td>
+              <td>4,800 EGP</td>
+              <td>2026-07-03 13:12</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#022</td>
+              <td class="name">Nour Soliman</td>
+              <td>500 EGP</td>
+              <td>2026-05-11 13:55</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#080</td>
+              <td class="name">Jana Abdallah</td>
+              <td>500 EGP</td>
+              <td>2026-04-29 18:38</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#065</td>
+              <td class="name">Tarek Hegazy</td>
+              <td>400 EGP</td>
+              <td>2026-04-22 11:49</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#013</td>
+              <td class="name">Habiba Saleh</td>
+              <td>400 EGP</td>
+              <td>2026-03-06 20:01</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#075</td>
+              <td class="name">Mohamed Mansour</td>
+              <td>500 EGP</td>
+              <td>2026-02-23 11:29</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#069</td>
+              <td class="name">Ibrahim Hamdy</td>
+              <td>450 EGP</td>
+              <td>2026-02-09 17:29</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#037</td>
+              <td class="name">Salma Lotfy</td>
+              <td>500 EGP</td>
+              <td>2026-02-09 11:02</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#030</td>
+              <td class="name">Reem Eissa</td>
+              <td>500 EGP</td>
+              <td>2026-02-05 16:06</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#008</td>
+              <td class="name">Khaled Mahmoud</td>
+              <td>500 EGP</td>
+              <td>2026-01-23 18:20</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#015</td>
+              <td class="name">Rawan Zaki</td>
+              <td>500 EGP</td>
+              <td>2026-01-23 16:11</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#046</td>
+              <td class="name">Ali Mahmoud</td>
+              <td>500 EGP</td>
+              <td>2026-01-21 09:13</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#078</td>
+              <td class="name">Reem Abdallah</td>
+              <td>500 EGP</td>
+              <td>2025-12-28 19:49</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#002</td>
+              <td class="name">Youssef Mostafa</td>
+              <td>500 EGP</td>
+              <td>2025-12-20 16:20</td>
+              <td>Cash</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#049</td>
+              <td class="name">Esraa Eissa</td>
+              <td>500 EGP</td>
+              <td>2025-12-15 12:11</td>
+              <td>Transfer</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#071</td>
+              <td class="name">Yasmin Farouk</td>
+              <td>500 EGP</td>
+              <td>2025-12-13 15:32</td>
+              <td>Card</td>
+              <td><span class="badge badge-paid">Paid</span></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span>Showing 1-87 of 87 payments</span>
+
+
+</div>
+    </section>
+
+
+  </main>
+<script>
+document.querySelectorAll('form.toolbar').forEach(function (form) {
+  var rows = document.querySelectorAll('tbody tr');
+  var box = form.querySelector('input[name=q]');
+  function apply(e) {
+    if (e) e.preventDefault();
+    var q = box ? box.value.toLowerCase() : '';
+    var picked = [].slice.call(form.querySelectorAll('select'))
+      .filter(function (s) { return s.value !== ''; })
+      .map(function (s) { return s.options[s.selectedIndex].text; });
+    rows.forEach(function (r) {
+      var t = r.textContent;
+      var ok = t.toLowerCase().indexOf(q) > -1 && picked.every(function (x) { return t.indexOf(x) > -1; });
+      r.style.display = ok ? '' : 'none';
+    });
+  }
+  form.addEventListener('submit', apply);
+  form.querySelectorAll('select').forEach(function (s) { s.onchange = apply; });
+  if (box) box.addEventListener('input', apply);
+});
+</script>
+</body>
+</html>

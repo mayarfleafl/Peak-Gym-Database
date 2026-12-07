@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Plans &amp; Subscriptions{% endblock %}
+{% block heading %}Plans &amp; Subscriptions{% endblock %}
+{% block subheading %}Choose a plan to see its subscriptions{% endblock %}
+
+{% block content %}
+    <section class="plan-grid">
+      {% for p in plans %}
+      <a class="branch-card plan-card" href="{{ url_for('plan_subscriptions', plan_id=p.plan_id) }}">
+        <span class="plan-duration">{{ p.duration_months }} {{ 'month' if p.duration_months == 1 else 'months' }}</span>
+        <h3>{{ p.plan_name }}</h3>
+        <div class="plan-price">{{ '{:,.0f}'.format(p.price) }}<small>EGP</small></div>
+        <p class="addr">{{ p.description }}</p>
+        <div class="branch-bottom">
+          <div class="branch-meta">
+            <div><strong>{{ p.active_subs }}</strong><span>Active subs</span></div>
+            <div><strong>{{ p.total_subs }}</strong><span>All time</span></div>
+          </div>
+          <span class="branch-go"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+      {% endfor %}
+    </section>
+{% endblock %}

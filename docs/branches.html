@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- كل صفحة بتملا block title بعنوانها -->
+  <title>Branches | Peak Gym</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="static/css/dashboard.css" />
+</head>
+<body>
+
+  <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle sidebar" />
+
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Peak Gym home">
+      <span class="brand-mark"><img src="static/images/Logo.png" alt="Peak Gym logo" /></span>
+      <span class="brand-name">PEAK<span>GYM</span></span>
+    </a>
+
+    <!-- القايمة مكتوبة مرة واحدة. لو عايزة تضيفي صفحة: سطر جديد هنا بس.
+         الشكل: (اسم الراوت، الأيقونة، النص، الراوتات اللي تخلي الرابط active) -->
+    
+    <nav class="side-nav" aria-label="Dashboard navigation">
+      
+      <a href="dashboard.html" class=""><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+      
+      <a href="members.html" class=""><i class="fa-solid fa-users"></i> Members</a>
+      
+      <a href="trainers.html" class=""><i class="fa-solid fa-dumbbell"></i> Trainers</a>
+      
+      <a href="plans.html" class=""><i class="fa-solid fa-clipboard-list"></i> Plans &amp; Subscriptions</a>
+      
+      <a href="payments.html" class=""><i class="fa-solid fa-credit-card"></i> Payments</a>
+      
+      <a href="classes.html" class=""><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      
+      <a href="attendance.html" class=""><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      
+      <a href="equipment.html" class=""><i class="fa-solid fa-screwdriver-wrench"></i> Equipment</a>
+      
+      <a href="branches.html" class="active"><i class="fa-solid fa-location-dot"></i> Branches</a>
+      
+    </nav>
+
+    <p class="side-foot">Stronger every day.<br>Higher every goal.</p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Branches</h1>
+        <p>All gym locations</p>
+      </div>
+      <div class="topbar-tools">
+        
+        <div class="admin-chip"><span><i class="fa-solid fa-user"></i></span> Admin</div>
+        <label class="menu-toggle" for="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></label>
+      </div>
+    </header>
+
+    
+    <section class="plan-grid">
+      
+      <article class="branch-card">
+        <div class="branch-top"><h3>Maadi Branch</h3><span class="badge badge-active">Active</span></div>
+        <p class="addr">15 Road 9, Maadi, Cairo</p>
+        <p class="addr"><i class="fa-solid fa-phone"></i> 0225260101 &nbsp; <i class="fa-solid fa-calendar"></i> Opened 2021-09-08</p>
+        <div class="branch-meta">
+          <div><strong>24</strong><span>Members</span></div>
+          <div><strong>4</strong><span>Trainers</span></div>
+        </div>
+      </article>
+      
+      <article class="branch-card">
+        <div class="branch-top"><h3>Nasr City Branch</h3><span class="badge badge-active">Active</span></div>
+        <p class="addr">42 Abbas El Akkad St, Nasr City, Cairo</p>
+        <p class="addr"><i class="fa-solid fa-phone"></i> 0222610202 &nbsp; <i class="fa-solid fa-calendar"></i> Opened 2024-08-24</p>
+        <div class="branch-meta">
+          <div><strong>27</strong><span>Members</span></div>
+          <div><strong>4</strong><span>Trainers</span></div>
+        </div>
+      </article>
+      
+      <article class="branch-card">
+        <div class="branch-top"><h3>Tanta Branch</h3><span class="badge badge-active">Active</span></div>
+        <p class="addr">8 El Geish St, Tanta, Gharbia</p>
+        <p class="addr"><i class="fa-solid fa-phone"></i> 0403320303 &nbsp; <i class="fa-solid fa-calendar"></i> Opened 2025-02-17</p>
+        <div class="branch-meta">
+          <div><strong>22</strong><span>Members</span></div>
+          <div><strong>4</strong><span>Trainers</span></div>
+        </div>
+      </article>
+      
+      <article class="branch-card">
+        <div class="branch-top"><h3>Old Downtown Branch</h3><span class="badge badge-closed">Closed</span></div>
+        <p class="addr">21 Talaat Harb St, Downtown, Cairo</p>
+        <p class="addr"><i class="fa-solid fa-phone"></i> 0225750404 &nbsp; <i class="fa-solid fa-calendar"></i> Opened 2021-02-11</p>
+        <div class="branch-meta">
+          <div><strong>0</strong><span>Members</span></div>
+          <div><strong>0</strong><span>Trainers</span></div>
+        </div>
+      </article>
+      
+    </section>
+
+
+  </main>
+<script>
+document.querySelectorAll('form.toolbar').forEach(function (form) {
+  var rows = document.querySelectorAll('tbody tr');
+  var box = form.querySelector('input[name=q]');
+  function apply(e) {
+    if (e) e.preventDefault();
+    var q = box ? box.value.toLowerCase() : '';
+    var picked = [].slice.call(form.querySelectorAll('select'))
+      .filter(function (s) { return s.value !== ''; })
+      .map(function (s) { return s.options[s.selectedIndex].text; });
+    rows.forEach(function (r) {
+      var t = r.textContent;
+      var ok = t.toLowerCase().indexOf(q) > -1 && picked.every(function (x) { return t.indexOf(x) > -1; });
+      r.style.display = ok ? '' : 'none';
+    });
+  }
+  form.addEventListener('submit', apply);
+  form.querySelectorAll('select').forEach(function (s) { s.onchange = apply; });
+  if (box) box.addEventListener('input', apply);
+});
+</script>
+</body>
+</html>

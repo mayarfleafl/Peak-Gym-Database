@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block subheading %}Overview of your gym{% endblock %}
+
+{# فلتر الفرع: بيبعت الفورم أول ما تختاري، و app.py بيقرا ?branch= #}
+{% block topbar_tools %}
+        <form action="{{ url_for('dashboard') }}" method="get">
+          <select class="branch-select" name="branch" aria-label="Filter by branch" onchange="this.form.submit()">
+            <option value="">All Branches</option>
+            {% for b in branches %}
+            <option value="{{ b.branch_id }}" {% if branch == b.branch_id %}selected{% endif %}>{{ b.branch_name }}</option>
+            {% endfor %}
+          </select>
+        </form>
+{% endblock %}
+
+{% block content %}
+    <!-- بانر ترحيب. الصورة اختيارية: لو مش عايزاها شيلي سطر الـ img بس -->
+    <section class="banner">
+      <img class="banner-img" src="{{ url_for('static', filename='images/strong-man-training-gym.jpg') }}" alt="" />
+      <h2>Welcome back.<br>Here's your <em>gym today.</em></h2>
+      <p>Members, classes and attendance across all branches in one place.</p>
+    </section>
+
+    <!-- الكروت الخمسة: الأرقام جاية من app.py (متغير stats) -->
+    <section class="stats">
+      {% for icon, value, label in stats %}
+      <article class="stat-card">
+        <div class="stat-icon"><i class="fa-solid {{ icon }}"></i></div>
+        <strong>{{ value }}</strong>
+        <span>{{ label }}</span>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="content-grid">
+
+      <!-- آخر الحجوزات -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Recent Bookings</h3>
+          <a class="text-link" href="{{ url_for('classes') }}">View classes <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Member</th><th>Class</th><th>Trainer</th><th>Class Date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              {% for b in bookings %}
+              <tr>
+                <td class="name">{{ b.member }}</td>
+                <td>{{ b.class_name }}</td>
+                <td>{{ b.trainer }}</td>
+                <td>{{ b.class_date }}</td>
+                <td><span class="badge badge-{{ b.booking_status | lower }}">{{ b.booking_status }}</span></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" class="muted">No bookings yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- أقرب حصص جاية -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Upcoming Classes</h3>
+        </div>
+        <div class="class-list">
+          {% for c in upcoming %}
+          <div class="class-item">
+            <span class="class-time">{{ c.start_time.strftime('%H:%M') }}</span>
+            <div class="class-info">
+              <strong>{{ c.class_name }}</strong>
+              <small>{{ c.trainer }} · {{ c.branch_name }} · {{ c.class_date }}</small>
+            </div>
+            <span class="class-cap">{{ c.booked }} / {{ c.capacity }}</span>
+          </div>
+          {% else %}
+          <p class="muted" style="font-size:12px">No upcoming classes.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+    </section>
+{% endblock %}

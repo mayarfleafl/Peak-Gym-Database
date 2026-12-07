@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- كل صفحة بتملا block title بعنوانها -->
+  <title>Members | Peak Gym</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="static/css/dashboard.css" />
+</head>
+<body>
+
+  <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Toggle sidebar" />
+
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Peak Gym home">
+      <span class="brand-mark"><img src="static/images/Logo.png" alt="Peak Gym logo" /></span>
+      <span class="brand-name">PEAK<span>GYM</span></span>
+    </a>
+
+    <!-- القايمة مكتوبة مرة واحدة. لو عايزة تضيفي صفحة: سطر جديد هنا بس.
+         الشكل: (اسم الراوت، الأيقونة، النص، الراوتات اللي تخلي الرابط active) -->
+    
+    <nav class="side-nav" aria-label="Dashboard navigation">
+      
+      <a href="dashboard.html" class=""><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+      
+      <a href="members.html" class="active"><i class="fa-solid fa-users"></i> Members</a>
+      
+      <a href="trainers.html" class=""><i class="fa-solid fa-dumbbell"></i> Trainers</a>
+      
+      <a href="plans.html" class=""><i class="fa-solid fa-clipboard-list"></i> Plans &amp; Subscriptions</a>
+      
+      <a href="payments.html" class=""><i class="fa-solid fa-credit-card"></i> Payments</a>
+      
+      <a href="classes.html" class=""><i class="fa-solid fa-calendar-days"></i> Classes</a>
+      
+      <a href="attendance.html" class=""><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+      
+      <a href="equipment.html" class=""><i class="fa-solid fa-screwdriver-wrench"></i> Equipment</a>
+      
+      <a href="branches.html" class=""><i class="fa-solid fa-location-dot"></i> Branches</a>
+      
+    </nav>
+
+    <p class="side-foot">Stronger every day.<br>Higher every goal.</p>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Members</h1>
+        <p>All registered members across branches</p>
+      </div>
+      <div class="topbar-tools">
+        
+        <div class="admin-chip"><span><i class="fa-solid fa-user"></i></span> Admin</div>
+        <label class="menu-toggle" for="nav-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></label>
+      </div>
+    </header>
+
+    
+    <section class="panel">
+
+      <!-- الفورم بيبعت GET لنفس الصفحة، و Flask بيقرا q و status و gender في app.py -->
+      <form class="toolbar" action="#" method="get">
+        <label class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" name="q" value="" placeholder="Search by name or member ID" />
+        </label>
+        <select class="filter-select" name="status" aria-label="Filter by status" onchange="this.form.submit()">
+          <option value="">All Status</option>
+          <option value="1" >Active</option>
+          <option value="0" >Inactive</option>
+        </select>
+       <select class="filter-select" name="gender" aria-label="Filter by gender" onchange="this.form.submit()">
+          <option value="">All Genders</option>
+          <option >Male</option>
+          <option >Female</option>
+        </select>
+        <button class="btn-dark" type="submit">Search</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Member ID</th><th>Name</th><th>Phone</th><th>Email</th>
+              <th>Gender</th><th>Join Date</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            
+            <tr>
+              <td class="muted">#001</td>
+              <td class="name">Sara Mahmoud</td>
+              <td>01526776412</td>
+              <td>sara.mahmoud@gmail.com</td>
+              <td>Female</td>
+              <td>2026-09-23</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#002</td>
+              <td class="name">Youssef Mostafa</td>
+              <td>01150065326</td>
+              <td>youssef_mostafa1993@gmail.com</td>
+              <td>Male</td>
+              <td>2025-11-30</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#003</td>
+              <td class="name">Adel Nabil</td>
+              <td>01224539856</td>
+              <td>adel_nabil@gmail.com</td>
+              <td>Male</td>
+              <td>2026-10-16</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#004</td>
+              <td class="name">Samir Fouad</td>
+              <td>01004207627</td>
+              <td>sfouad@gmail.com</td>
+              <td>Male</td>
+              <td>2026-06-26</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#005</td>
+              <td class="name">Hossam Elsayed</td>
+              <td>01082217846</td>
+              <td>hossamelsayed@yahoo.com</td>
+              <td>Male</td>
+              <td>2026-10-23</td>
+              <td>
+                <span class="badge badge-inactive">Inactive</span>
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#006</td>
+              <td class="name">Khaled Mahmoud</td>
+              <td>01528437201</td>
+              <td>khaled_mahmoud36@gmail.com</td>
+              <td>Male</td>
+              <td>2026-11-02</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#007</td>
+              <td class="name">Khaled Mahmoud</td>
+              <td>01273653527</td>
+              <td>khaled.mahmoud@gmail.com</td>
+              <td>Male</td>
+              <td>2026-01-21</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#008</td>
+              <td class="name">Rana Khaled</td>
+              <td>01569635024</td>
+              <td>rana_khaled1999@gmail.com</td>
+              <td>Female</td>
+              <td>2026-10-22</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#009</td>
+              <td class="name">Salma Soliman</td>
+              <td>01110967485</td>
+              <td>ssoliman@gmail.com</td>
+              <td>Female</td>
+              <td>2026-08-14</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#010</td>
+              <td class="name">Youssef Lotfy</td>
+              <td>01048695986</td>
+              <td>ylotfy@yahoo.com</td>
+              <td>Male</td>
+              <td>2026-11-10</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#011</td>
+              <td class="name">Habiba Saleh</td>
+              <td>01235126704</td>
+              <td>hsaleh@yahoo.com</td>
+              <td>Female</td>
+              <td>2026-02-06</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#012</td>
+              <td class="name">Rawan Zaki</td>
+              <td>01503641416</td>
+              <td>rawan.zaki@gmail.com</td>
+              <td>Female</td>
+              <td>2026-01-10</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#013</td>
+              <td class="name">Hagar Kamel</td>
+              <td>01505936767</td>
+              <td>hagarkamel@gmail.com</td>
+              <td>Female</td>
+              <td>2026-09-12</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#014</td>
+              <td class="name">Hagar Samir</td>
+              <td>01210369370</td>
+              <td>hagarsamir@outlook.com</td>
+              <td>Female</td>
+              <td>2026-11-05</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#015</td>
+              <td class="name">Mona Hamdy</td>
+              <td>01268747928</td>
+              <td>mhamdy60@gmail.com</td>
+              <td>Female</td>
+              <td>2026-10-08</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#016</td>
+              <td class="name">Rana Hassan</td>
+              <td>01273872090</td>
+              <td>rhassan@yahoo.com</td>
+              <td>Female</td>
+              <td>2026-09-23</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#017</td>
+              <td class="name">Amr Shawky</td>
+              <td>01247372211</td>
+              <td>amr.shawky@gmail.com</td>
+              <td>Male</td>
+              <td>2026-07-09</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#018</td>
+              <td class="name">Nour Soliman</td>
+              <td>01129561848</td>
+              <td>nour_soliman2000@gmail.com</td>
+              <td>Female</td>
+              <td>2026-04-11</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#019</td>
+              <td class="name">Ali Elsayed</td>
+              <td>01054567392</td>
+              <td>aelsayed@outlook.com</td>
+              <td>Male</td>
+              <td>2026-11-06</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#020</td>
+              <td class="name">Hassan Mahmoud</td>
+              <td>01522774697</td>
+              <td>hassanmahmoud@gmail.com</td>
+              <td>Male</td>
+              <td>2026-11-04</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#021</td>
+              <td class="name">Reem Abdelrahman</td>
+              <td>01545876026</td>
+              <td>reem.abdelrahman@gmail.com</td>
+              <td>Female</td>
+              <td>2026-08-03</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#022</td>
+              <td class="name">Salma Said</td>
+              <td>01136298543</td>
+              <td>salma_said@hotmail.com</td>
+              <td>Female</td>
+              <td>2026-08-27</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#023</td>
+              <td class="name">Hagar Ibrahim</td>
+              <td>01519621550</td>
+              <td>hagar.ibrahim@yahoo.com</td>
+              <td>Female</td>
+              <td>2026-10-16</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#024</td>
+              <td class="name">Sherif Hegazy</td>
+              <td>01182749582</td>
+              <td>sherif_hegazy2003@gmail.com</td>
+              <td>Male</td>
+              <td>2026-08-29</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#025</td>
+              <td class="name">Reem Eissa</td>
+              <td>01184349397</td>
+              <td>reemeissa@hotmail.com</td>
+              <td>Female</td>
+              <td>2026-01-26</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#026</td>
+              <td class="name">Mahmoud Said</td>
+              <td>01568883377</td>
+              <td>mahmoud.said@gmail.com</td>
+              <td>Male</td>
+              <td>2026-08-13</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#027</td>
+              <td class="name">Sherif Mahmoud</td>
+              <td>01023155710</td>
+              <td>smahmoud1992@outlook.com</td>
+              <td>Male</td>
+              <td>2026-11-22</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#028</td>
+              <td class="name">Sherif Kamel</td>
+              <td>01292964398</td>
+              <td>sherif.kamel31@outlook.com</td>
+              <td>Male</td>
+              <td>2026-10-30</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#029</td>
+              <td class="name">Ramy Hamdy</td>
+              <td>01589728212</td>
+              <td>ramyhamdy@gmail.com</td>
+              <td>Male</td>
+              <td>2026-10-18</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#030</td>
+              <td class="name">Rana Zaki</td>
+              <td>01259828487</td>
+              <td>rana_zaki@gmail.com</td>
+              <td>Female</td>
+              <td>2026-10-15</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#031</td>
+              <td class="name">Salma Lotfy</td>
+              <td>01258912085</td>
+              <td>salmalotfy1987@gmail.com</td>
+              <td>Female</td>
+              <td>2026-01-27</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#032</td>
+              <td class="name">Amr Ashraf</td>
+              <td>01186869262</td>
+              <td>aashraf@gmail.com</td>
+              <td>Male</td>
+              <td>2026-06-05</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#033</td>
+              <td class="name">Salma Younis</td>
+              <td>01197285582</td>
+              <td>salmayounis77@gmail.com</td>
+              <td>Female</td>
+              <td>2026-11-12</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#034</td>
+              <td class="name">Ahmed Samir</td>
+              <td>01121410435</td>
+              <td>asamir@hotmail.com</td>
+              <td>Male</td>
+              <td>2026-09-02</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#035</td>
+              <td class="name">Nourhan Abdelrahman</td>
+              <td>01260265395</td>
+              <td>nabdelrahman2004@gmail.com</td>
+              <td>Female</td>
+              <td>2026-10-21</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#036</td>
+              <td class="name">Hossam Ashraf</td>
+              <td>01540463190</td>
+              <td>hossam.ashraf@gmail.com</td>
+              <td>Male</td>
+              <td>2026-09-01</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#037</td>
+              <td class="name">Hossam Samir</td>
+              <td>01235262183</td>
+              <td>hossam_samir1992@hotmail.com</td>
+              <td>Male</td>
+              <td>2026-10-22</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#038</td>
+              <td class="name">Mona Mahmoud</td>
+              <td>01185416072</td>
+              <td>mmahmoud@gmail.com</td>
+              <td>Female</td>
+              <td>2026-08-13</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#039</td>
+              <td class="name">Ali Mahmoud</td>
+              <td>01544271426</td>
+              <td>amahmoud@gmail.com</td>
+              <td>Male</td>
+              <td>2026-01-02</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#040</td>
+              <td class="name">Ahmed Said</td>
+              <td>01158808009</td>
+              <td>ahmed_said1998@yahoo.com</td>
+              <td>Male</td>
+              <td>2026-11-11</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#041</td>
+              <td class="name">Esraa Eissa</td>
+              <td>01553333151</td>
+              <td>esraaeissa@gmail.com</td>
+              <td>Female</td>
+              <td>2025-12-11</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#042</td>
+              <td class="name">Reem Attia</td>
+              <td>01286104320</td>
+              <td>reem.attia1999@gmail.com</td>
+              <td>Female</td>
+              <td>2026-06-28</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#043</td>
+              <td class="name">Reem Mansour</td>
+              <td>01134101837</td>
+              <td>reemmansour1992@yahoo.com</td>
+              <td>Female</td>
+              <td>2026-10-31</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#044</td>
+              <td class="name">Heba Attia</td>
+              <td>01200627698</td>
+              <td>heba_attia@gmail.com</td>
+              <td>Female</td>
+              <td>2026-10-06</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#045</td>
+              <td class="name">Habiba Lotfy</td>
+              <td>01064331294</td>
+              <td>habibalotfy@gmail.com</td>
+              <td>Female</td>
+              <td>2026-09-03</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#046</td>
+              <td class="name">Ayman Fouad</td>
+              <td>01116697037</td>
+              <td>afouad1994@gmail.com</td>
+              <td>Male</td>
+              <td>2026-09-08</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#047</td>
+              <td class="name">Nourhan Helmy</td>
+              <td>01554116804</td>
+              <td>nourhan_helmy@gmail.com</td>
+              <td>Female</td>
+              <td>2026-07-11</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#048</td>
+              <td class="name">Hassan Soliman</td>
+              <td>01552930986</td>
+              <td>hassansoliman18@yahoo.com</td>
+              <td>Male</td>
+              <td>2026-10-29</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#049</td>
+              <td class="name">Mahmoud Hassan</td>
+              <td>01512304741</td>
+              <td>mhassan@hotmail.com</td>
+              <td>Male</td>
+              <td>2026-09-14</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#050</td>
+              <td class="name">Ramy Adel</td>
+              <td>01095750803</td>
+              <td>ramy_adel33@gmail.com</td>
+              <td>Male</td>
+              <td>2026-11-07</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#051</td>
+              <td class="name">Tarek Hegazy</td>
+              <td>01568074201</td>
+              <td>tarek.hegazy1994@hotmail.com</td>
+              <td>Male</td>
+              <td>2026-08-27</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#052</td>
+              <td class="name">Fady Fouad</td>
+              <td>01583944958</td>
+              <td>ffouad@hotmail.com</td>
+              <td>Male</td>
+              <td>2026-08-01</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#053</td>
+              <td class="name">Menna Shawky</td>
+              <td>01264670645</td>
+              <td>mennashawky1989@gmail.com</td>
+              <td>Female</td>
+              <td>2026-08-31</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#054</td>
+              <td class="name">Mazen Elsayed</td>
+              <td>01055362174</td>
+              <td>melsayed72@gmail.com</td>
+              <td>Male</td>
+              <td>2026-08-13</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#055</td>
+              <td class="name">Omar Elsayed</td>
+              <td>01598996752</td>
+              <td>omar_elsayed21@hotmail.com</td>
+              <td>Male</td>
+              <td>2026-10-14</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#056</td>
+              <td class="name">Tarek Hegazy</td>
+              <td>01039757809</td>
+              <td>tarek.hegazy58@gmail.com</td>
+              <td>Male</td>
+              <td>2026-04-05</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#057</td>
+              <td class="name">Mostafa Mahmoud</td>
+              <td>01282651355</td>
+              <td>mostafamahmoud@gmail.com</td>
+              <td>Male</td>
+              <td>2026-09-28</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#058</td>
+              <td class="name">Mohamed Helmy</td>
+              <td>01560856328</td>
+              <td>mhelmy@gmail.com</td>
+              <td>Male</td>
+              <td>2026-09-24</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#059</td>
+              <td class="name">Ibrahim Hamdy</td>
+              <td>01034220236</td>
+              <td>ibrahimhamdy21@gmail.com</td>
+              <td>Male</td>
+              <td>2026-02-04</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#060</td>
+              <td class="name">Yasmin Farouk</td>
+              <td>01520112340</td>
+              <td>yasmin.farouk@gmail.com</td>
+              <td>Female</td>
+              <td>2025-12-04</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#061</td>
+              <td class="name">Ali Abdelrahman</td>
+              <td>01115501344</td>
+              <td>aliabdelrahman42@gmail.com</td>
+              <td>Male</td>
+              <td>2026-06-22</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#062</td>
+              <td class="name">Esraa Mansour</td>
+              <td>01095776049</td>
+              <td>esraamansour1986@gmail.com</td>
+              <td>Female</td>
+              <td>2026-10-30</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#063</td>
+              <td class="name">Mohamed Mansour</td>
+              <td>01516479870</td>
+              <td>mohamedmansour67@yahoo.com</td>
+              <td>Male</td>
+              <td>2026-02-11</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#064</td>
+              <td class="name">Menna Said</td>
+              <td>01199776445</td>
+              <td>menna_said1988@yahoo.com</td>
+              <td>Female</td>
+              <td>2026-10-15</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#065</td>
+              <td class="name">Reem Abdallah</td>
+              <td>01296165265</td>
+              <td>reemabdallah1988@gmail.com</td>
+              <td>Female</td>
+              <td>2025-12-13</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#066</td>
+              <td class="name">Jana Abdallah</td>
+              <td>01062780948</td>
+              <td>jana.abdallah@gmail.com</td>
+              <td>Female</td>
+              <td>2026-04-29</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#067</td>
+              <td class="name">Dina Hamdy</td>
+              <td>01214217757</td>
+              <td>dinahamdy1997@hotmail.com</td>
+              <td>Female</td>
+              <td>2026-10-10</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#068</td>
+              <td class="name">Yasmin Hassan</td>
+              <td>01237066013</td>
+              <td>yhassan88@gmail.com</td>
+              <td>Female</td>
+              <td>2026-09-05</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#069</td>
+              <td class="name">Dina Ashraf</td>
+              <td>01578876575</td>
+              <td>dina_ashraf@gmail.com</td>
+              <td>Female</td>
+              <td>2026-07-19</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#070</td>
+              <td class="name">Mai Ashraf</td>
+              <td>01584540487</td>
+              <td>mashraf@outlook.com</td>
+              <td>Female</td>
+              <td>2026-09-16</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#071</td>
+              <td class="name">Ziad Ibrahim</td>
+              <td>01538493098</td>
+              <td>ziadibrahim@gmail.com</td>
+              <td>Male</td>
+              <td>2026-11-01</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#072</td>
+              <td class="name">Mostafa Ashraf</td>
+              <td>01123297184</td>
+              <td>mostafa.ashraf@gmail.com</td>
+              <td>Male</td>
+              <td>2026-07-16</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="muted">#073</td>
+              <td class="name">Mora Khairy</td>
+              <td>01099999999</td>
+              <td>mora.khairy@gmail.com</td>
+              <td>Female</td>
+              <td>2026-12-01</td>
+              <td>
+                <span class="badge badge-active">Active</span>
+                
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-foot">
+        <span>Showing 1-73 of 73 members</span>
+        
+      </div>
+
+    </section>
+
+
+  </main>
+<script>
+document.querySelectorAll('form.toolbar').forEach(function (form) {
+  var rows = document.querySelectorAll('tbody tr');
+  var box = form.querySelector('input[name=q]');
+  function apply(e) {
+    if (e) e.preventDefault();
+    var q = box ? box.value.toLowerCase() : '';
+    var picked = [].slice.call(form.querySelectorAll('select'))
+      .filter(function (s) { return s.value !== ''; })
+      .map(function (s) { return s.options[s.selectedIndex].text; });
+    rows.forEach(function (r) {
+      var t = r.textContent;
+      var ok = t.toLowerCase().indexOf(q) > -1 && picked.every(function (x) { return t.indexOf(x) > -1; });
+      r.style.display = ok ? '' : 'none';
+    });
+  }
+  form.addEventListener('submit', apply);
+  form.querySelectorAll('select').forEach(function (s) { s.onchange = apply; });
+  if (box) box.addEventListener('input', apply);
+});
+</script>
+</body>
+</html>

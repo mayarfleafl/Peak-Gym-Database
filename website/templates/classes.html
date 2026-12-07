@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Classes{% endblock %}
+{% block heading %}Classes{% endblock %}
+{% block subheading %}Choose a class type to see its schedule{% endblock %}
+
+{% block content %}
+    <section class="plan-grid">
+      {% for t in types %}
+      <a class="branch-card" href="{{ url_for('class_schedule', class_type=t.class_type) }}">
+        <div class="branch-top"><div class="stat-icon"><i class="fa-solid {{ icons.get(t.class_type, 'fa-dumbbell') }}"></i></div></div>
+        <h3>{{ t.class_type }}</h3>
+        <p class="addr">{{ t.upcoming or 0 }} upcoming classes</p>
+        <div class="branch-bottom">
+          <div class="branch-meta">
+            <div><strong>{{ t.trainers }}</strong><span>Trainers</span></div>
+            <div><strong>{{ t.avg_capacity or 0 }}</strong><span>Avg. capacity</span></div>
+          </div>
+          <span class="branch-go"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+      {% endfor %}
+    </section>
+{% endblock %}

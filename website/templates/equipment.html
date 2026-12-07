@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Equipment{% endblock %}
+{% block heading %}Equipment{% endblock %}
+{% block subheading %}Choose a branch to see its equipment{% endblock %}
+
+{% block content %}
+    <section class="branch-grid">
+      {% for c in cards %}
+      <a class="branch-card" href="{{ url_for('equipment_branch', branch_id=c.branch_id) }}">
+        <div class="branch-top"><h3>{{ c.branch_name }}</h3><span class="badge badge-{{ c.status | lower }}">{{ c.status }}</span></div>
+        <p class="addr">{{ c.address }}</p>
+        <div class="branch-bottom">
+          <div class="branch-meta">
+            <div><strong>{{ c.types }}</strong><span>Equipment types</span></div>
+            <div><strong>{{ c['items'] }}</strong><span>Total items</span></div>
+            <div><strong>{{ c.attention or 0 }}</strong><span>Need attention</span></div>
+          </div>
+          <span class="branch-go"><i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </a>
+      {% endfor %}
+    </section>
+{% endblock %}

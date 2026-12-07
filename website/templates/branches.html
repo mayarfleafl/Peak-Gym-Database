@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Branches{% endblock %}
+{% block heading %}Branches{% endblock %}
+{% block subheading %}All gym locations{% endblock %}
+
+{% block content %}
+    <section class="plan-grid">
+      {% for b in branches %}
+      <article class="branch-card">
+        <div class="branch-top"><h3>{{ b.branch_name }}</h3><span class="badge badge-{{ b.status | lower }}">{{ b.status }}</span></div>
+        <p class="addr">{{ b.address }}</p>
+        <p class="addr"><i class="fa-solid fa-phone"></i> {{ b.phone }} &nbsp; <i class="fa-solid fa-calendar"></i> Opened {{ b.opening_date }}</p>
+        <div class="branch-meta">
+          <div><strong>{{ b.members }}</strong><span>Members</span></div>
+          <div><strong>{{ b.trainers }}</strong><span>Trainers</span></div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+{% endblock %}
