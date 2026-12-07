@@ -7,7 +7,7 @@ GO
 =========================================================
 */
 
--- 5. Display Members with More Than Five Visits
+--  Display Members with More Than Five Visits
 SELECT
     M.member_id,
     M.first_name,
@@ -22,7 +22,7 @@ GROUP BY
     M.last_name
 HAVING COUNT(A.check_in) > 5;
 
--- 6. Display Members Who Attended Classes
+--  Display Members Who Attended Classes
 SELECT
     M.first_name + ' ' + M.last_name AS member_name,
     C.class_name,
@@ -34,7 +34,7 @@ JOIN Classes AS C
     ON CB.class_id = C.class_id
 WHERE CB.booking_status = 'Attended';
 
--- 15. Display Total Attendance in Each Branch
+--  Display Total Attendance in Each Branch
 SELECT
     B.branch_id,
     B.branch_name,
@@ -46,7 +46,7 @@ GROUP BY
     B.branch_id,
     B.branch_name;
 
--- 16. Display Daily Attendance in Each Branch
+--  Display Daily Attendance in Each Branch
 SELECT
     B.branch_name,
     CAST(A.check_in AS DATE) AS attendance_date,
