@@ -7,7 +7,7 @@ GO
 =========================================================
 */
 
--- 1. Display Total Active Members in Each Branch
+--  Display Total Active Members in Each Branch
 SELECT
     B.branch_name,
     COUNT(M.member_id) AS active_members_count
@@ -17,7 +17,7 @@ JOIN Members AS M
 WHERE M.is_active = 1
 GROUP BY B.branch_name;
 
--- 2. Display Active Branches Without Trainers
+--  Display Active Branches Without Trainers
 SELECT
     B.branch_id,
     B.branch_name
@@ -28,7 +28,7 @@ WHERE B.status = 'Active'
         FROM Trainers AS T
     );
 
--- 3. Display Average Trainer Salary in Each Branch
+--  Display Average Trainer Salary in Each Branch
 SELECT
     B.branch_id,
     B.branch_name,
@@ -41,7 +41,7 @@ GROUP BY
     B.branch_name
 HAVING AVG(T.salary) > 6000;
 
--- 4. Display Trainers and Their Upcoming Scheduled Classes
+--  Display Trainers and Their Upcoming Scheduled Classes
 SELECT
     T.first_name + ' ' + T.last_name AS trainer_name,
     C.class_name,
