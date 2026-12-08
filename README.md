@@ -111,6 +111,10 @@ Open http://127.0.0.1:5000. Next time, only `venv\Scripts\activate` and `python 
 ## Team
 
 Shahd Mohammed
+
 Sara Nasser
+
 Mora Khairy
+
 Mayar Fleafil
+
