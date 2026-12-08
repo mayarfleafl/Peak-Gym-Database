@@ -277,3 +277,6 @@ td.muted { color: var(--muted); }
   .nav-toggle:checked ~ .sidebar { transform: translateX(calc(-100% - 16px)); }
   .nav-toggle:checked ~ .main { margin-left: 0; padding-left: 8px; }
 }
+.content-grid > * {
+   min-width: 0; 
+}
