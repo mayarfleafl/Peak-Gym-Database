@@ -70,7 +70,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50004, 'Cannot register a member in a closed branch.', 1;
+        THROW 50003, 'Cannot register a member in a closed branch.', 1;
     END;
 END;
 GO
@@ -93,7 +93,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50005, 'Cannot activate expired subscription', 1;
+        THROW 50004, 'Cannot activate expired subscription', 1;
     END
 END;
 GO
@@ -118,7 +118,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50006, 'Payment amount must equal the agreed price', 1;
+        THROW 50005, 'Payment amount must equal the agreed price', 1;
     END
 END;
 GO
@@ -164,7 +164,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50007, 'Invalid trainer or branch', 1;
+        THROW 50006, 'Invalid trainer or branch', 1;
     END;
 
     -- Check trainer schedule conflict
@@ -182,7 +182,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50008, 'Trainer has another class at this time', 1;
+        THROW 50007, 'Trainer has another class at this time', 1;
     END;
 END;
 GO
@@ -209,7 +209,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50009, 'Class is not available', 1;
+        THROW 50008, 'Class is not available', 1;
     END;
 
     -- Check member activity
@@ -223,7 +223,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50010, 'Member is not active', 1;
+        THROW 50009, 'Member is not active', 1;
     END;
 
     -- Check valid subscription
@@ -244,7 +244,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50011, 'No valid subscription', 1;
+        THROW 50010, 'No valid subscription', 1;
     END;
 
     -- Check class capacity
@@ -266,7 +266,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50012, 'Class is fully booked', 1;
+        THROW 50011, 'Class is fully booked', 1;
     END;
 END;
 GO
@@ -300,7 +300,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION; 
-        THROW 50013, 'Member has no valid subscription', 1;
+        THROW 50012, 'Member has no valid subscription', 1;
     END;
 
     -- Check branch activity
@@ -313,7 +313,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50014, 'Branch is not active', 1;
+        THROW 50013, 'Branch is not active', 1;
     END;
 
     -- Check if member is already checked in
@@ -328,7 +328,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50015, 'Member is already checked in', 1;
+        THROW 50014, 'Member is already checked in', 1;
     END;
 END;
 GO
@@ -350,7 +350,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50016,
+        THROW 50015,
         'Cannot assign equipment to a closed branch.',
         1;
     END;
