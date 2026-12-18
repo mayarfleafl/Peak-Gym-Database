@@ -50,9 +50,9 @@ SELECT
     E.equipment_name,
     BE.condition_status
 FROM Classes AS C
-JOIN Branches         AS B  ON C.branch_id    = B.branch_id
-JOIN Branch_Equipment AS BE ON B.branch_id    = BE.branch_id
-JOIN Equipments       AS E  ON BE.equipment_id = E.equipment_id
+JOIN Branches AS B ON C.branch_id = B.branch_id
+JOIN Branch_Equipment AS BE ON B.branch_id = BE.branch_id
+JOIN Equipments AS E ON BE.equipment_id = E.equipment_id
 WHERE C.status_class = 'Scheduled'
   AND C.class_date >= CAST(GETDATE() AS DATE)
   AND BE.condition_status IN ('Needs Maintenance', 'Damaged');
