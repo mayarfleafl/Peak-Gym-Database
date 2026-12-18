@@ -37,26 +37,27 @@ GO
 
 
 -- ---------------------------------------------------------
--- 2. Class details with trainer and branch information
--- (Displays class information and categorizes classes based on their status)
+-- 2. Scheduled classes in branches that have equipment problems
+-- (Warns the manager before the class starts)
 -- ---------------------------------------------------------
-CREATE OR ALTER VIEW vw_ClassDetails
+CREATE OR ALTER VIEW vw_ClassesAffectedByEquipment
 AS
 SELECT
     C.class_id,
     C.class_name,
     C.class_date,
-    T.first_name + ' ' + T.last_name AS trainer_name,
     B.branch_name,
-    CASE
-        WHEN C.status_class = 'Completed' THEN 'Finished'
-        WHEN C.status_class = 'Scheduled' THEN 'Upcoming'
-        ELSE 'Other'
-    END AS class_status
+    E.equipment_name,
+    BE.condition_status
 FROM Classes AS C
-JOIN Trainers AS T ON C.trainer_id = T.trainer_id
-JOIN Branches AS B ON C.branch_id = B.branch_id;
+JOIN Branches         AS B  ON C.branch_id    = B.branch_id
+JOIN Branch_Equipment AS BE ON B.branch_id    = BE.branch_id
+JOIN Equipments       AS E  ON BE.equipment_id = E.equipment_id
+WHERE C.status_class = 'Scheduled'
+  AND C.class_date >= CAST(GETDATE() AS DATE)
+  AND BE.condition_status IN ('Needs Maintenance', 'Damaged');
 GO
+
 
 -- ---------------------------------------------------------
 -- 3. Trainer public details excluding salary
