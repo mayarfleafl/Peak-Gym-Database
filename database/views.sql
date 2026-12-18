@@ -85,7 +85,7 @@ SELECT
     B.branch_id,
     B.branch_name,
     COUNT(BE.equipment_id) AS equipment_types,
-    SUM(BE.quantity)       AS total_equipment,
+    SUM(BE.quantity) AS total_equipment,
     SUM(CASE WHEN BE.condition_status IN ('Needs Maintenance', 'Damaged')
              THEN BE.quantity ELSE 0 END) AS problem_equipment
 FROM Branches AS B
