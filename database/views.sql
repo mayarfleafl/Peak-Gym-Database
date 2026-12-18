@@ -25,7 +25,7 @@ SELECT
     S.sub_status,
     CASE WHEN S.sub_status = 'Active'
          THEN DATEDIFF(DAY, CAST(GETDATE() AS DATE), S.end_date)
-    END                                AS days_left,
+    END AS days_left,
     ISNULL(P.payment_status, 'Unpaid') AS payment_status
 FROM Subscriptions AS S
 JOIN Members  AS M  ON S.member_id = M.member_id
