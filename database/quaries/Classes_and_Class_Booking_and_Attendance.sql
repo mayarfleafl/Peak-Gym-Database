@@ -14,7 +14,6 @@ JOIN Attendance AS A ON M.member_id = A.member_id
 GROUP BY M.member_id, M.first_name, M.last_name
 HAVING COUNT(A.check_in) > 5;
 
-
 --  Display Members Who Attended Classes
 SELECT M.first_name + ' ' + M.last_name AS member_name, C.class_name, C.class_date
 FROM Class_Bookings AS CB
