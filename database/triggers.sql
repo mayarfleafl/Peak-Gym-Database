@@ -289,7 +289,7 @@ BEGIN
     )
     BEGIN
         ROLLBACK TRANSACTION;
-        THROW 50015,
+        THROW 50012,
         'Cannot assign equipment to a closed branch.',
         1;
     END;
@@ -309,7 +309,7 @@ BEGIN
     UPDATE be
     SET last_updated = GETDATE()
     FROM Branch_Equipment be
-    INNER JOIN inserted i
+    JOIN inserted i
     ON be.branch_equipment_id = i.branch_equipment_id;
 END;
 GO
