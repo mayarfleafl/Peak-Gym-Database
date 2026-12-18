@@ -84,3 +84,20 @@ FROM Trainers AS T
 JOIN Branches AS B ON T.branch_id = B.branch_id
 WHERE T.is_active = 1;
 GO
+
+-- ---------------------------------------------------------
+-- 4. Equipment summary per branch (totals and problem items)
+-- ---------------------------------------------------------
+CREATE OR ALTER VIEW vw_BranchEquipmentSummary
+AS
+SELECT
+    B.branch_id,
+    B.branch_name,
+    COUNT(BE.equipment_id) AS equipment_types,
+    SUM(BE.quantity)       AS total_equipment,
+    SUM(CASE WHEN BE.condition_status IN ('Needs Maintenance', 'Damaged')
+             THEN BE.quantity ELSE 0 END) AS problem_equipment
+FROM Branches AS B
+LEFT JOIN Branch_Equipment AS BE ON B.branch_id = BE.branch_id
+GROUP BY B.branch_id, B.branch_name;
+GO
