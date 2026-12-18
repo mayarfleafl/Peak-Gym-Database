@@ -16,7 +16,6 @@ JOIN Branches AS B ON BE.branch_id = B.branch_id
 JOIN Equipments AS E ON BE.equipment_id = E.equipment_id
 WHERE BE.condition_status IN ('Needs Maintenance', 'Damaged');
 
-
 --  Display Equipment Updated in the Last Year
 SELECT BE.branch_id, BE.equipment_id, BE.last_updated
 FROM Branch_Equipment AS BE
