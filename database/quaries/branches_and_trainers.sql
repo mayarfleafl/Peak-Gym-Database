@@ -22,7 +22,7 @@ WHERE B.status = 'Active' AND B.branch_id NOT IN (
         FROM Trainers AS T
     );
 
---  Display Average Trainer Salary in Each Branch
+--  Display Average Trainer Salary in Each Branch that is more than 6000
 SELECT B.branch_id, B.branch_name, AVG(T.salary) AS average_salary
 FROM Branches AS B
 JOIN Trainers AS T ON B.branch_id = T.branch_id
