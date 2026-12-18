@@ -35,37 +35,27 @@ LEFT JOIN Payments AS P
     ON P.subscription_id = S.subscription_id;
 GO
 
+
 -- ---------------------------------------------------------
--- 2. Scheduled classes and available seats
--- (Bookings are counted with 'Booked' status, matching the trigger logic)
+-- 2. Class details with trainer and branch information
+-- (Displays class information and categorizes classes based on their status)
 -- ---------------------------------------------------------
-CREATE OR ALTER VIEW vw_ClassAvailability
+CREATE OR ALTER VIEW vw_ClassDetails
 AS
 SELECT
     C.class_id,
     C.class_name,
     C.class_date,
-    C.start_time,
-    C.end_time,
+    T.first_name + ' ' + T.last_name AS trainer_name,
     B.branch_name,
-    T.first_name + ' ' + T.last_name        AS trainer_name,
-    C.capacity,
-    ISNULL(BK.booked_count, 0)              AS booked_count,
-    C.capacity - ISNULL(BK.booked_count, 0) AS available_seats,
-    CASE WHEN ISNULL(BK.booked_count, 0) < C.capacity
-         THEN 'Available' ELSE 'Full'
-    END                                     AS seat_status
+    CASE
+        WHEN C.status_class = 'Completed' THEN 'Finished'
+        WHEN C.status_class = 'Scheduled' THEN 'Upcoming'
+        ELSE 'Other'
+    END AS class_status
 FROM Classes AS C
 JOIN Trainers AS T ON C.trainer_id = T.trainer_id
-JOIN Branches AS B ON C.branch_id  = B.branch_id
-LEFT JOIN (
-    SELECT class_id, COUNT(*) AS booked_count
-    FROM Class_Bookings
-    WHERE booking_status = 'Booked'
-    GROUP BY class_id
-) AS BK
-    ON BK.class_id = C.class_id
-WHERE C.status_class = 'Scheduled';
+JOIN Branches AS B ON C.branch_id = B.branch_id;
 GO
 
 -- ---------------------------------------------------------
