@@ -273,7 +273,7 @@ GO
 
 
 -- =========================================
--- 10. Branch_Equipment Trigger: trg_check_equipment_branch
+-- 9. Branch_Equipment Trigger: trg_check_equipment_branch
 -- Blocks assigning equipment to a closed branch
 -- =========================================
 CREATE TRIGGER trg_check_equipment_branch
@@ -297,7 +297,7 @@ END;
 GO
 
 -- =========================================
--- 11. Branch_Equipment Trigger: trg_Update_Equipment_Date
+-- 10. Branch_Equipment Trigger: trg_Update_Equipment_Date
 -- Refreshes last_updated whenever a row is updated
 -- =========================================
 CREATE TRIGGER trg_Update_Equipment_Date
