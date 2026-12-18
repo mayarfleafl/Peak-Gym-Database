@@ -28,7 +28,7 @@ SELECT C.class_name, COUNT(CB.booking_status) AS total_bookings
 FROM Classes AS C
 JOIN Class_Bookings AS CB ON C.class_id = CB.class_id
 WHERE CB.booking_status IN ('Booked', 'Attended')
-GROUP BY C.class_id, C.class_name
+GROUP BY C.class_name
 ORDER BY total_bookings DESC;
 
 --  Display Equipment Requiring Maintenance or Damaged
