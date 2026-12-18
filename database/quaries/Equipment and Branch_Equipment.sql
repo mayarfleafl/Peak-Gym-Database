@@ -17,17 +17,15 @@ JOIN Equipments AS E ON BE.equipment_id = E.equipment_id
 WHERE BE.condition_status IN ('Needs Maintenance', 'Damaged');
 
 
---  Display Total Equipment Quantity in Each Branch
-SELECT B.branch_id, B.branch_name, SUM(BE.quantity) AS total_equipment
-FROM Branches AS B
-JOIN Branch_Equipment AS BE ON B.branch_id = BE.branch_id
-GROUP BY B.branch_id, B.branch_name;
+--  Display Equipment Updated in the Last Year
+SELECT BE.branch_id, BE.equipment_id, BE.last_updated
+FROM Branch_Equipment AS BE
+WHERE BE.last_updated >= '2026-01-01';
 
---  Display Equipment Not Assigned to Any Branch
-SELECT E.equipment_id, E.equipment_name
-FROM Equipments AS E
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Branch_Equipment AS BE
-    WHERE BE.equipment_id = E.equipment_id
-);
+--  Display Equipment With Low Quantity (Less Than 5)
+SELECT B.branch_name, E.equipment_name, BE.quantity
+FROM Branch_Equipment AS BE
+JOIN Branches AS B ON BE.branch_id = B.branch_id
+JOIN Equipments AS E ON BE.equipment_id = E.equipment_id
+WHERE BE.quantity < 5
+ORDER BY BE.quantity;
